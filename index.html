@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful offline-first Pomodoro Timer to boost your productivity">
+    <meta name="theme-color" content="#e74c3c">
+    <title>Pomodoro Timer</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="screen">
+            <!-- Page 1: Welcome -->
+            <div class="onboard-page active" data-page="1">
+                <div class="onboard-content">
+                    <div class="onboard-icon">
+                        <svg viewBox="0 0 100 100" class="tomato-icon">
+                            <circle cx="50" cy="55" r="40" fill="var(--primary)"/>
+                            <ellipse cx="50" cy="20" rx="8" ry="12" fill="#27ae60"/>
+                            <path d="M50 8 Q55 15 50 20 Q45 15 50 8" fill="#27ae60"/>
+                        </svg>
+                    </div>
+                    <h1>Welcome to Pomodoro Timer</h1>
+                    <p class="subtitle">Stay focused, get more done.</p>
+                    <div class="benefits">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">&#127919;</span>
+                            <span>Break work into focused intervals</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">&#9749;</span>
+                            <span>Take regular breaks to stay fresh</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">&#128200;</span>
+                            <span>Track your productivity</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="onboard-nav">
+                    <div class="dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="btn btn-primary" data-next="2">Get Started</button>
+                </div>
+            </div>
+
+            <!-- Page 2: How It Works -->
+            <div class="onboard-page" data-page="2">
+                <div class="onboard-content">
+                    <h2>How It Works</h2>
+                    <div class="cycle-diagram">
+                        <div class="cycle-step">
+                            <div class="step-number">1</div>
+                            <div class="step-icon work">&#127919;</div>
+                            <h3>Focus</h3>
+                            <p>25 minutes</p>
+                            <span class="step-desc">Work on a single task</span>
+                        </div>
+                        <div class="cycle-arrow">&#8594;</div>
+                        <div class="cycle-step">
+                            <div class="step-number">2</div>
+                            <div class="step-icon break">&#9749;</div>
+                            <h3>Short Break</h3>
+                            <p>5 minutes</p>
+                            <span class="step-desc">Rest your mind</span>
+                        </div>
+                        <div class="cycle-arrow">&#8594;</div>
+                        <div class="cycle-step">
+                            <div class="step-number">3</div>
+                            <div class="step-icon repeat">&#128260;</div>
+                            <h3>Repeat</h3>
+                            <p>4 times</p>
+                            <span class="step-desc">Complete the cycle</span>
+                        </div>
+                        <div class="cycle-arrow">&#8594;</div>
+                        <div class="cycle-step">
+                            <div class="step-number">4</div>
+                            <div class="step-icon long-break">&#127796;</div>
+                            <h3>Long Break</h3>
+                            <p>15 minutes</p>
+                            <span class="step-desc">Take a longer rest</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="onboard-nav">
+                    <div class="dots">
+                        <span class="dot"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" data-prev="1">Back</button>
+                        <button class="btn btn-primary" data-next="3">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Customize -->
+            <div class="onboard-page" data-page="3">
+                <div class="onboard-content">
+                    <h2>Set Your Preferences</h2>
+                    <div class="settings-form">
+                        <div class="setting-group">
+                            <label for="setup-work">Focus Duration</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="setup-work" min="1" max="60" value="25">
+                                <span>minutes</span>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label for="setup-short-break">Short Break</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="setup-short-break" min="1" max="30" value="5">
+                                <span>minutes</span>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label for="setup-long-break">Long Break</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="setup-long-break" min="5" max="60" value="15">
+                                <span>minutes</span>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label for="setup-rounds">Rounds until Long Break</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="setup-rounds" min="2" max="10" value="4">
+                                <span>rounds</span>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label>Theme</label>
+                            <div class="theme-options">
+                                <button class="theme-btn" data-theme="light">
+                                    <span class="theme-icon">&#9728;</span>
+                                    <span>Light</span>
+                                </button>
+                                <button class="theme-btn" data-theme="dark">
+                                    <span class="theme-icon">&#9790;</span>
+                                    <span>Dark</span>
+                                </button>
+                                <button class="theme-btn active" data-theme="system">
+                                    <span class="theme-icon">&#128187;</span>
+                                    <span>System</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="onboard-nav">
+                    <div class="dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" data-prev="2">Back</button>
+                        <button class="btn btn-primary" data-next="4">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Notifications -->
+            <div class="onboard-page" data-page="4">
+                <div class="onboard-content">
+                    <h2>Stay Notified</h2>
+                    <p class="notification-desc">Get alerted when your session ends, even if the app is in the background.</p>
+                    
+                    <div class="notification-settings">
+                        <div class="setting-group">
+                            <label>Alert Sound</label>
+                            <div class="sound-options">
+                                <button class="sound-btn active" data-sound="bell">
+                                    <span class="sound-icon">&#128276;</span>
+                                    <span>Bell</span>
+                                </button>
+                                <button class="sound-btn" data-sound="chime">
+                                    <span class="sound-icon">&#127932;</span>
+                                    <span>Chime</span>
+                                </button>
+                                <button class="sound-btn" data-sound="digital">
+                                    <span class="sound-icon">&#128261;</span>
+                                    <span>Digital</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label for="setup-volume">Volume</label>
+                            <div class="volume-control">
+                                <input type="range" id="setup-volume" min="0" max="100" value="80">
+                                <span id="volume-value">80%</span>
+                            </div>
+                            <button class="btn btn-small" id="preview-sound">Preview Sound</button>
+                        </div>
+                        <div class="setting-group">
+                            <div class="toggle-setting">
+                                <label for="setup-notifications">Browser Notifications</label>
+                                <label class="toggle">
+                                    <input type="checkbox" id="setup-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <p class="setting-hint">You'll be asked for permission when you start the app.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="onboard-nav">
+                    <div class="dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot active"></span>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" data-prev="3">Back</button>
+                        <button class="btn btn-primary" id="finish-onboarding">Start Timer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Timer Screen -->
+        <div id="timer-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="icon-btn" id="stats-btn" aria-label="Statistics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 20V10M12 20V4M6 20v-6"/>
+                    </svg>
+                </button>
+                <h1 class="app-title">Pomodoro</h1>
+                <button class="icon-btn" id="settings-btn" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </header>
+
+            <main class="timer-main">
+                <!-- Task Input (Optional) -->
+                <div class="task-input-wrapper">
+                    <input type="text" id="task-input" placeholder="What are you working on?" maxlength="100">
+                </div>
+
+                <!-- Session Type Tabs -->
+                <div class="session-tabs">
+                    <button class="session-tab active" data-session="work">Focus</button>
+                    <button class="session-tab" data-session="shortBreak">Short Break</button>
+                    <button class="session-tab" data-session="longBreak">Long Break</button>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="timer-container">
+                    <svg class="timer-ring" viewBox="0 0 200 200">
+                        <circle class="timer-ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="timer-ring-progress" cx="100" cy="100" r="90"/>
+                    </svg>
+                    <div class="timer-display">
+                        <span id="timer-minutes">25</span>
+                        <span class="timer-separator">:</span>
+                        <span id="timer-seconds">00</span>
+                    </div>
+                </div>
+
+                <!-- Session Counter -->
+                <div class="session-counter">
+                    <span id="current-round">1</span> / <span id="total-rounds">4</span>
+                </div>
+
+                <!-- Controls -->
+                <div class="timer-controls">
+                    <button class="control-btn" id="reset-btn" aria-label="Reset">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn control-btn-main" id="start-btn" aria-label="Start">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="4" width="4" height="16"/>
+                            <rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="skip-btn" aria-label="Skip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/>
+                            <line x1="19" y1="5" x2="19" y2="19"/>
+                        </svg>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Statistics Screen -->
+        <div id="stats-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="icon-btn" id="stats-back-btn" aria-label="Back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <h1 class="app-title">Statistics</h1>
+                <div class="spacer"></div>
+            </header>
+
+            <main class="stats-main">
+                <div class="stats-period">
+                    <button class="period-btn active" data-period="today">Today</button>
+                    <button class="period-btn" data-period="week">This Week</button>
+                    <button class="period-btn" data-period="all">All Time</button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">&#127919;</div>
+                        <div class="stat-value" id="stat-pomodoros">0</div>
+                        <div class="stat-label">Pomodoros</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#9201;</div>
+                        <div class="stat-value" id="stat-hours">0h 0m</div>
+                        <div class="stat-label">Focus Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128293;</div>
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+
+                <div class="stats-chart">
+                    <h3>Weekly Overview</h3>
+                    <div class="chart-container">
+                        <div class="chart-bar" data-day="Mon"><div class="bar-fill"></div><span>Mon</span></div>
+                        <div class="chart-bar" data-day="Tue"><div class="bar-fill"></div><span>Tue</span></div>
+                        <div class="chart-bar" data-day="Wed"><div class="bar-fill"></div><span>Wed</span></div>
+                        <div class="chart-bar" data-day="Thu"><div class="bar-fill"></div><span>Thu</span></div>
+                        <div class="chart-bar" data-day="Fri"><div class="bar-fill"></div><span>Fri</span></div>
+                        <div class="chart-bar" data-day="Sat"><div class="bar-fill"></div><span>Sat</span></div>
+                        <div class="chart-bar" data-day="Sun"><div class="bar-fill"></div><span>Sun</span></div>
+                    </div>
+                </div>
+
+                <div class="recent-sessions">
+                    <h3>Recent Sessions</h3>
+                    <div id="sessions-list" class="sessions-list">
+                        <!-- Sessions will be populated by JS -->
+                    </div>
+                </div>
+
+                <button class="btn btn-danger" id="clear-stats-btn">Clear All Statistics</button>
+            </main>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="icon-btn" id="settings-back-btn" aria-label="Back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <h1 class="app-title">Settings</h1>
+                <div class="spacer"></div>
+            </header>
+
+            <main class="settings-main">
+                <section class="settings-section">
+                    <h3>Timer</h3>
+                    <div class="setting-row">
+                        <label for="setting-work">Focus Duration</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="setting-work" min="1" max="60" value="25">
+                            <span>min</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-short-break">Short Break</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="setting-short-break" min="1" max="30" value="5">
+                            <span>min</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-long-break">Long Break</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="setting-long-break" min="5" max="60" value="15">
+                            <span>min</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-rounds">Rounds until Long Break</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="setting-rounds" min="2" max="10" value="4">
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-auto-start">Auto-start Breaks</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="setting-auto-start">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-auto-start-pomodoro">Auto-start Pomodoros</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="setting-auto-start-pomodoro">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h3>Notifications</h3>
+                    <div class="setting-row">
+                        <label for="setting-sound">Alert Sound</label>
+                        <select id="setting-sound">
+                            <option value="bell">Bell</option>
+                            <option value="chime">Chime</option>
+                            <option value="digital">Digital</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-volume">Volume</label>
+                        <div class="volume-inline">
+                            <input type="range" id="setting-volume" min="0" max="100" value="80">
+                            <span id="settings-volume-value">80%</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label>Preview</label>
+                        <button class="btn btn-small" id="settings-preview-sound">Play Sound</button>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-browser-notifications">Browser Notifications</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="setting-browser-notifications" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-row">
+                        <label>Theme</label>
+                        <div class="theme-select">
+                            <button class="theme-option" data-theme="light">
+                                <span>&#9728;</span> Light
+                            </button>
+                            <button class="theme-option" data-theme="dark">
+                                <span>&#9790;</span> Dark
+                            </button>
+                            <button class="theme-option active" data-theme="system">
+                                <span>&#128187;</span> System
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h3>Sound Customization</h3>
+                    <p class="setting-hint">Customize alert tones by adjusting frequency and pattern.</p>
+                    <div class="setting-row">
+                        <label for="setting-frequency">Tone Frequency</label>
+                        <div class="input-with-unit">
+                            <input type="range" id="setting-frequency" min="200" max="1000" value="440">
+                            <span id="frequency-value">440 Hz</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="setting-beeps">Number of Beeps</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="setting-beeps" min="1" max="5" value="3">
+                            <span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h3>Data</h3>
+                    <div class="setting-row">
+                        <label>Reset Onboarding</label>
+                        <button class="btn btn-small btn-secondary" id="reset-onboarding-btn">Show Again</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Flash overlay for visual alert -->
+    <div id="flash-overlay" class="flash-overlay"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/onboarding.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
